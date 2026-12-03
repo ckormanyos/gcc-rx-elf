@@ -23,10 +23,15 @@ jobs:
         with:
           fetch-depth: '0'
       - name: update-build-essentials
-        run: sudo apt install autoconf texinfo xz-utils
+        run: sudo apt-get update && sudo apt-get install -y autoconf texinfo xz-utils gcc-14 g++-14
       - name: gcc-rx-elf-100
+        env:
+          CC: gcc-14
+          CXX: g++-14
         run: |
           echo 'gcc-rx-elf-100.sh'
+          gcc-14 --version
+          g++-14 --version
           ./gcc-rx-elf-100.sh ${{ matrix.gccversion }} x86_64-linux-gnu x86_64-linux-gnu
       - name: gcc-rx-elf-partially-verify-result
         run: |
