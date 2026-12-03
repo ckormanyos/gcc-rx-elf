@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-#  Copyright Christopher Kormanyos 2023 - 2024.
+#  Copyright Christopher Kormanyos 2023 - 2026.
 #  Distributed under The Unlicense.
 #
 # Example call(s):
@@ -22,7 +22,7 @@ if [[ "$BUILD_NAME" == "x86_64-w64-mingw32" ]]; then
 
 # Get standalone msys2 from nuwen (contains standalone gcc-x86_64-w64-mingw32).
 # The page describing this is: https://nuwen.net/mingw.html
-# The exact download link is: https://nuwen.net/files/mingw/mingw-19.0.exe
+# The exact download link is: https://nuwen.net/files/mingw/history/mingw-19.0.exe
 
 # For detailed background information, see also the detailed instructions
 # at GitHub from Stephan T. Lavavej's repositiony.
@@ -66,9 +66,9 @@ wget --no-check-certificate https://ftp.gnu.org/gnu/mpfr/mpfr-4.2.1.tar.xz
 wget --no-check-certificate https://ftp.gnu.org/gnu/mpc/mpc-1.3.1.tar.gz
 wget --no-check-certificate https://gcc.gnu.org/pub/gcc/infrastructure/isl-0.24.tar.bz2
 wget --no-check-certificate https://gcc.gnu.org/pub/gcc/infrastructure/cloog-0.18.1.tar.gz
-wget --no-check-certificate https://ftp.gnu.org/gnu/binutils/binutils-2.41.tar.xz
+wget --no-check-certificate https://ftp.gnu.org/gnu/binutils/binutils-2.44.tar.xz
 wget --no-check-certificate https://ftp.gnu.org/gnu/gcc/gcc-"$MY_VERSION"/gcc-"$MY_VERSION".tar.xz
-wget --no-check-certificate ftp://sourceware.org/pub/newlib/newlib-4.4.0.20231231.tar.gz
+wget --no-check-certificate ftp://sourceware.org/pub/newlib/newlib-4.6.0.20260123.tar.gz
 echo
 
 
@@ -89,7 +89,7 @@ tar -xf libiconv-1.17.tar.gz
 mkdir objdir-libiconv-1.17
 cd objdir-libiconv-1.17
 ../libiconv-1.17/configure --prefix=$SCRIPT_DIR/local/libiconv-1.17 --build="$BUILD_NAME" --target="$HOST_NAME" --host="$HOST_NAME" --enable-static --disable-shared
-make --jobs=6
+make --jobs=4
 make install
 echo
 
@@ -100,7 +100,7 @@ tar -xf gmp-6.3.0.tar.xz
 mkdir objdir-gmp-6.3.0
 cd objdir-gmp-6.3.0
 ../gmp-6.3.0/configure --prefix=$SCRIPT_DIR/local/gmp-6.3.0 --build="$BUILD_NAME" --target="$HOST_NAME" --host="$HOST_NAME" --enable-static --disable-shared
-make --jobs=6
+make --jobs=4
 make install
 echo
 
@@ -111,7 +111,7 @@ tar -xf mpfr-4.2.1.tar.xz
 mkdir objdir-mpfr-4.2.1
 cd objdir-mpfr-4.2.1
 ../mpfr-4.2.1/configure --prefix=$SCRIPT_DIR/local/mpfr-4.2.1 --build="$BUILD_NAME" --target="$HOST_NAME" --host="$HOST_NAME" --enable-static --disable-shared --with-gmp=$SCRIPT_DIR/local/gmp-6.3.0
-make --jobs=6
+make --jobs=4
 make install
 echo
 
@@ -122,7 +122,7 @@ tar -xf mpc-1.3.1.tar.gz
 mkdir objdir-mpc-1.3.1
 cd objdir-mpc-1.3.1
 ../mpc-1.3.1/configure --prefix=$SCRIPT_DIR/local/mpc-1.3.1 --build="$BUILD_NAME" --target="$HOST_NAME" --host="$HOST_NAME" --enable-static --disable-shared --with-gmp=$SCRIPT_DIR/local/gmp-6.3.0 --with-mpfr=$SCRIPT_DIR/local/mpfr-4.2.1
-make --jobs=6
+make --jobs=4
 make install
 echo
 
@@ -133,7 +133,7 @@ tar -xjf isl-0.24.tar.bz2
 mkdir objdir-isl-0.24
 cd objdir-isl-0.24
 ../isl-0.24/configure --prefix=$SCRIPT_DIR/local/isl-0.24 --build="$BUILD_NAME" --target="$HOST_NAME" --host="$HOST_NAME" --enable-static --disable-shared --with-gmp-prefix=$SCRIPT_DIR/local/gmp-6.3.0
-make --jobs=6
+make --jobs=4
 make install
 echo
 
@@ -144,19 +144,22 @@ tar -xf cloog-0.18.1.tar.gz
 mkdir objdir-cloog-0.18.1
 cd objdir-cloog-0.18.1
 ../cloog-0.18.1/configure --prefix=$SCRIPT_DIR/local/cloog-0.18.1 --build="$BUILD_NAME" --target="$HOST_NAME" --host="$HOST_NAME" --enable-static --disable-shared --with-isl=$SCRIPT_DIR/local/isl-0.24 --with-gmp-prefix=$SCRIPT_DIR/local/gmp-6.3.0
-make --jobs=6
+make --jobs=4
 make install
 echo
 
 
 cd $SCRIPT_DIR/gcc_build
 echo 'build binutils'
-tar -xf binutils-2.41.tar.xz
-mkdir objdir-binutils-2.41-rx-elf-gcc-"$MY_VERSION"
-cd objdir-binutils-2.41-rx-elf-gcc-"$MY_VERSION"
-../binutils-2.41/configure --prefix=$SCRIPT_DIR/local/gcc-"$MY_VERSION"-rx-elf --target=rx-elf --enable-languages=c,c++ --build="$BUILD_NAME" --host="$HOST_NAME" --with-pkgversion='Built by ckormanyos/real-time-cpp' --enable-lto --enable-static --disable-shared --with-newlib --enable-gold --disable-libgomp --disable-libada --disable-libssp --disable-__cxa_atexit --disable-threads --disable-nls --disable-win32-registry --disable-libstdcxx-pch --with-dwarf2 --disable-libquadmath --disable-fixed-point --disable-decimal-float --with-isl=$SCRIPT_DIR/local/isl-0.24 --with-cloog=$SCRIPT_DIR/local/cloog-0.18.1 --with-gmp=$SCRIPT_DIR/local/gmp-6.3.0 --with-mpfr=$SCRIPT_DIR/local/mpfr-4.2.1 --with-mpc=$SCRIPT_DIR/local/mpc-1.3.1 --with-libiconv-prefix=$SCRIPT_DIR/local/libiconv-1.17 --with-zstd=$SCRIPT_DIR/local/zstd-1.5.5/lib --disable-werror
-make --jobs=6
+tar -xf binutils-2.44.tar.xz
+mkdir objdir-binutils-2.44-rx-elf-gcc-"$MY_VERSION"
+cd objdir-binutils-2.44-rx-elf-gcc-"$MY_VERSION"
+../binutils-2.44/configure --prefix=$SCRIPT_DIR/local/gcc-"$MY_VERSION"-rx-elf --target=rx-elf --enable-languages=c,c++ --build="$BUILD_NAME" --host="$HOST_NAME" --with-pkgversion='Built by ckormanyos/real-time-cpp' --enable-lto --enable-static --disable-shared --with-newlib --enable-gold --disable-libgomp --disable-libada --disable-libssp --disable-__cxa_atexit --disable-threads --disable-nls --disable-win32-registry --disable-libstdcxx-pch --with-dwarf2 --disable-libquadmath --disable-fixed-point --disable-decimal-float --with-isl=$SCRIPT_DIR/local/isl-0.24 --with-cloog=$SCRIPT_DIR/local/cloog-0.18.1 --with-gmp=$SCRIPT_DIR/local/gmp-6.3.0 --with-mpfr=$SCRIPT_DIR/local/mpfr-4.2.1 --with-mpc=$SCRIPT_DIR/local/mpc-1.3.1 --with-libiconv-prefix=$SCRIPT_DIR/local/libiconv-1.17 --with-zstd=$SCRIPT_DIR/local/zstd-1.5.5/lib --disable-werror
+make --jobs=4
 make install
+
+# CRITICAL: Dynamically export the path using your variable so GCC can find the cross-linker
+export PATH="$SCRIPT_DIR/local/gcc-$MY_VERSION-rx-elf/bin:$PATH"
 echo
 
 
@@ -170,16 +173,18 @@ echo
 
 
 cd $SCRIPT_DIR/gcc_build
-echo 'build gcc'
+echo 'build gcc with integrated newlib & libgloss'
 tar -xf gcc-"$MY_VERSION".tar.xz
-tar -xf newlib-4.4.0.20231231.tar.gz
-cd newlib-4.4.0.20231231
+tar -xf newlib-4.6.0.20260123.tar.gz
+
+# 1. Merge both folders into the GCC source tree for a true combined tree build
+cd newlib-4.6.0.20260123
 cp -r newlib libgloss ../gcc-"$MY_VERSION"
 cd ..
 mkdir objdir-gcc-"$MY_VERSION"-rx-elf
 cd objdir-gcc-"$MY_VERSION"-rx-elf
 ../gcc-"$MY_VERSION"/configure --prefix=$SCRIPT_DIR/local/gcc-"$MY_VERSION"-rx-elf --target=rx-elf --enable-languages=c,c++ --build="$BUILD_NAME" --host="$HOST_NAME" --with-pkgversion='Built by ckormanyos/real-time-cpp' --enable-lto --enable-static --disable-shared --with-newlib --enable-gold --disable-libgomp --disable-libada --disable-libssp --disable-__cxa_atexit --disable-threads --disable-nls --disable-win32-registry --disable-libstdcxx-pch --with-dwarf2 --disable-libquadmath --disable-fixed-point --disable-decimal-float --with-isl=$SCRIPT_DIR/local/isl-0.24 --with-cloog=$SCRIPT_DIR/local/cloog-0.18.1 --with-gmp=$SCRIPT_DIR/local/gmp-6.3.0 --with-mpfr=$SCRIPT_DIR/local/mpfr-4.2.1 --with-mpc=$SCRIPT_DIR/local/mpc-1.3.1 --with-libiconv-prefix=$SCRIPT_DIR/local/libiconv-1.17 --with-zstd=$SCRIPT_DIR/local/zstd-1.5.5/lib --disable-werror
-make --jobs=6
+make --jobs=4
 make install
 echo
 
