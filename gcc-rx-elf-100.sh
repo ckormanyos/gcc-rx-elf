@@ -76,10 +76,10 @@ echo
 
 cd "$SCRIPT_DIR/gcc_build"
 echo 'build zstd'
-tar -xf zstd-1.5.5.tar.gz
+tar -xf zstd-1.5.5.tar.gz --exclude='zstd-1.5.5/tests'
 mkdir objdir-zstd-1.5.5
 cd objdir-zstd-1.5.5
-cmake "-DCMAKE_BUILD_TYPE=Release" "-DCMAKE_C_FLAGS=-s -O2" "-DCMAKE_INSTALL_PREFIX=$SCRIPT_DIR/local/zstd-1.5.5" "-DCMAKE_POLICY_VERSION_MINIMUM=3.5" "-DZSTD_BUILD_SHARED=OFF" -G Ninja "$SCRIPT_DIR/gcc_build/zstd-1.5.5/build/cmake"
+cmake "-DCMAKE_BUILD_TYPE=Release" "-DCMAKE_C_FLAGS=-s -O2" "-DCMAKE_INSTALL_PREFIX=$SCRIPT_DIR/local/zstd-1.5.5" "-DCMAKE_POLICY_VERSION_MINIMUM=3.5" "-DZSTD_BUILD_SHARED=OFF" "-DZSTD_BUILD_TESTS=OFF" -G Ninja "$SCRIPT_DIR/gcc_build/zstd-1.5.5/build/cmake"
 ninja
 ninja install
 echo
