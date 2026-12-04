@@ -91,7 +91,7 @@ tar -xf libiconv-1.18.tar.gz
 mkdir objdir-libiconv-1.18
 cd objdir-libiconv-1.18
 ../libiconv-1.18/configure --prefix="$SCRIPT_DIR/local/libiconv-1.18" --build="$BUILD_NAME" --host="$HOST_NAME" --enable-static --disable-shared
-make --jobs=4
+make --jobs=6
 make install
 echo
 
@@ -102,7 +102,7 @@ tar -xf gmp-6.3.0.tar.xz
 mkdir objdir-gmp-6.3.0
 cd objdir-gmp-6.3.0
 ../gmp-6.3.0/configure --prefix="$SCRIPT_DIR/local/gmp-6.3.0" --build="$BUILD_NAME" --host="$HOST_NAME" --enable-static --disable-shared
-make --jobs=4
+make --jobs=6
 make install
 echo
 
@@ -113,7 +113,7 @@ tar -xf mpfr-4.2.1.tar.xz
 mkdir objdir-mpfr-4.2.1
 cd objdir-mpfr-4.2.1
 ../mpfr-4.2.1/configure --prefix="$SCRIPT_DIR/local/mpfr-4.2.1" --build="$BUILD_NAME" --host="$HOST_NAME" --enable-static --disable-shared --with-gmp="$SCRIPT_DIR/local/gmp-6.3.0"
-make --jobs=4
+make --jobs=6
 make install
 echo
 
@@ -124,7 +124,7 @@ tar -xf mpc-1.3.1.tar.gz
 mkdir objdir-mpc-1.3.1
 cd objdir-mpc-1.3.1
 ../mpc-1.3.1/configure --prefix="$SCRIPT_DIR/local/mpc-1.3.1" --build="$BUILD_NAME" --host="$HOST_NAME" --enable-static --disable-shared --with-gmp="$SCRIPT_DIR/local/gmp-6.3.0" --with-mpfr="$SCRIPT_DIR/local/mpfr-4.2.1"
-make --jobs=4
+make --jobs=6
 make install
 echo
 
@@ -135,7 +135,7 @@ tar -xjf isl-0.24.tar.bz2
 mkdir objdir-isl-0.24
 cd objdir-isl-0.24
 ../isl-0.24/configure --prefix="$SCRIPT_DIR/local/isl-0.24" --build="$BUILD_NAME" --host="$HOST_NAME" --enable-static --disable-shared --with-gmp-prefix="$SCRIPT_DIR/local/gmp-6.3.0"
-make --jobs=4
+make --jobs=6
 make install
 echo
 
@@ -146,7 +146,7 @@ tar -xf cloog-0.18.1.tar.gz
 mkdir objdir-cloog-0.18.1
 cd objdir-cloog-0.18.1
 ../cloog-0.18.1/configure --prefix="$SCRIPT_DIR/local/cloog-0.18.1" --build="$BUILD_NAME" --host="$HOST_NAME" --enable-static --disable-shared --with-isl="$SCRIPT_DIR/local/isl-0.24" --with-gmp-prefix="$SCRIPT_DIR/local/gmp-6.3.0"
-make --jobs=4
+make --jobs=6
 make install
 echo
 
@@ -157,7 +157,7 @@ tar -xf binutils-2.44.tar.xz
 mkdir objdir-binutils-2.44-rx-elf-gcc-"$MY_VERSION"
 cd objdir-binutils-2.44-rx-elf-gcc-"$MY_VERSION"
 ../binutils-2.44/configure --prefix="$SCRIPT_DIR/local/gcc-$MY_VERSION-rx-elf" --target=rx-elf --build="$BUILD_NAME" --host="$HOST_NAME" --with-pkgversion='Built by ckormanyos/real-time-cpp' --enable-static --disable-shared --disable-nls --disable-werror --enable-obsolete
-make --jobs=4
+make --jobs=6
 make install
 
 # CRITICAL: Dynamically export the path using your variable so GCC can find the cross-linker
@@ -186,7 +186,7 @@ cd ..
 mkdir objdir-gcc-"$MY_VERSION"-rx-elf
 cd objdir-gcc-"$MY_VERSION"-rx-elf
 ../gcc-"$MY_VERSION"/configure --prefix="$SCRIPT_DIR/local/gcc-$MY_VERSION-rx-elf" --target=rx-elf --enable-languages=c,c++ --build="$BUILD_NAME" --host="$HOST_NAME" --with-pkgversion='Built by ckormanyos/real-time-cpp' --enable-lto --enable-static --disable-shared --with-newlib --enable-gold --disable-libgomp --disable-libada --disable-libssp --disable-__cxa_atexit --disable-threads --disable-nls --disable-win32-registry --disable-libstdcxx-pch --with-dwarf2 --disable-libquadmath --disable-fixed-point --disable-decimal-float --with-isl="$SCRIPT_DIR/local/isl-0.24" --with-gmp="$SCRIPT_DIR/local/gmp-6.3.0" --with-mpfr="$SCRIPT_DIR/local/mpfr-4.2.1" --with-mpc="$SCRIPT_DIR/local/mpc-1.3.1" --with-libiconv-prefix="$SCRIPT_DIR/local/libiconv-1.18" --with-zstd="$SCRIPT_DIR/local/zstd-1.5.5" --disable-werror
-make --jobs=4
+make --jobs=6
 make install
 echo
 
