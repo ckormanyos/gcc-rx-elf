@@ -1,5 +1,5 @@
 ##############################################################################
-#  Copyright Christopher Kormanyos 2023 - 2024.
+#  Copyright Christopher Kormanyos 2023 - 2026.
 #  Distributed under The Unlicense.
 
 name: build-ubuntu
@@ -17,16 +17,21 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        gccversion: [ 13.2.0 ]
+        gccversion: [ 16.2.0 ]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: '0'
       - name: update-build-essentials
-        run: sudo apt install autoconf texinfo xz-utils
+        run: sudo apt-get update && sudo apt-get install -y autoconf texinfo xz-utils gcc-14 g++-14
       - name: gcc-rx-elf-100
+        env:
+          CC: gcc-14
+          CXX: g++-14
         run: |
           echo 'gcc-rx-elf-100.sh'
+          gcc-14 --version
+          g++-14 --version
           ./gcc-rx-elf-100.sh ${{ matrix.gccversion }} x86_64-linux-gnu x86_64-linux-gnu
       - name: gcc-rx-elf-partially-verify-result
         run: |
@@ -36,7 +41,7 @@ jobs:
           ls -la ${{ runner.workspace }}/gcc-rx-elf/local/gcc-${{ matrix.gccversion }}-rx-elf/bin/rx-elf-g++
           cd ${{ runner.workspace }}/gcc-rx-elf/local
           tar -czf gcc-${{ matrix.gccversion }}-rx-elf.tar.gz gcc-${{ matrix.gccversion }}-rx-elf
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: gcc-${{ matrix.gccversion }}-rx-elf_x86_64-linux-gnu
           path: ${{ runner.workspace }}/gcc-rx-elf/local/gcc-${{ matrix.gccversion }}-rx-elf.tar.gz
